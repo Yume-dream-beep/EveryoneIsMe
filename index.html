@@ -4,6 +4,27 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>全人類わたし化シミュレーター</title>
+<meta name="description" content="もし、この世の全人類が「わたし」だったら？ 13問の性格診断で、あなただらけの社会が何年続くかをシミュレーション。年表、崩壊の原因、足りないタイプ、友達と混ぜるモードも。">
+<meta name="theme-color" content="#fbf6ee">
+<link rel="canonical" href="https://yume-dream-beep.github.io/EveryoneIsMe/">
+<link rel="alternate" hreflang="ja" href="https://yume-dream-beep.github.io/EveryoneIsMe/">
+<link rel="alternate" hreflang="en" href="https://yume-dream-beep.github.io/EveryoneIsMe/en/">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="全人類わたし化シミュレーター">
+<meta property="og:title" content="もし全人類が「わたし」だったら？ | 全人類わたし化シミュレーター">
+<meta property="og:description" content="13問の性格診断で、あなただらけの社会が何年続くかをシミュレーション。どんな事件が起きて、どうして崩壊する？">
+<meta property="og:url" content="https://yume-dream-beep.github.io/EveryoneIsMe/">
+<meta property="og:image" content="https://yume-dream-beep.github.io/EveryoneIsMe/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="もし全人類が「わたし」だったら？">
+<meta name="twitter:description" content="13問の性格診断で、あなただらけの社会が何年続くかをシミュレーション。">
+<meta name="twitter:image" content="https://yume-dream-beep.github.io/EveryoneIsMe/ogp.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%8D%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="https://yume-dream-beep.github.io/EveryoneIsMe/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -90,6 +111,8 @@
   .role{display:grid;grid-template-columns:96px 1fr 34px;gap:8px;align-items:center;font-size:14px;margin:7px 0}
   .role .who{font-weight:700}
   .err{color:var(--bad);font-size:13px;min-height:18px}
+  .langbar{display:flex;justify-content:flex-end;margin:-8px 0 4px}
+  .langbtn{font-family:inherit;font-size:13px;font-weight:700;border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:99px;padding:4px 14px;cursor:pointer}
   .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#2b2622;color:#fff;padding:10px 18px;border-radius:99px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none}
   .toast.show{opacity:1}
   .fade{animation:fade .35s ease}
@@ -98,21 +121,23 @@
 </head>
 <body>
 <div class="wrap">
+  <div class="langbar"><button class="langbtn" id="langBtn">English</button></div>
 
   <!-- START -->
   <section id="start" class="fade">
-    <span class="tag">性格診断 × 社会シミュレーション</span>
-    <h1>もし、この世の全人類が<br>「わたし」だったら？</h1>
+    <span class="tag" data-en="Personality quiz × Society simulator">性格診断 × 社会シミュレーション</span>
+    <h1 data-en="What if everyone<br>in the world was “you”?">もし、この世の全人類が<br>「わたし」だったら？</h1>
     <div class="big-emoji">🌍🙋‍♀️🙋‍♀️🙋‍♀️</div>
     <div class="card">
-      <p>13個の質問に答えると、あなたの性格をもとに<b>「全人類があなた」の社会</b>をシミュレーションします。</p>
-      <p class="sub">社会は何年続く？ どんな事件が起きる？ そして、どんな人がいれば社会は回っていた？</p>
+      <p data-en="Answer 13 questions, and we'll simulate <b>a society where everyone is you</b>, based on your personality.">13個の質問に答えると、あなたの性格をもとに<b>「全人類があなた」の社会</b>をシミュレーションします。</p>
+      <p class="sub" data-en="How long will society last? What will happen? And what kind of people would have kept it running?">社会は何年続く？ どんな事件が起きる？ そして、どんな人がいれば社会は回っていた？</p>
     </div>
-    <button class="btn" id="startBtn">シミュレーションを始める</button>
+    <button class="btn" id="startBtn" data-en="Start the simulation">シミュレーションを始める</button>
     <div style="height:10px"></div>
-    <button class="btn ghost" id="zukanBtn1">📖 タイプ図鑑を見る</button>
+    <button class="btn ghost" id="zukanBtn1" data-en="📖 Type encyclopedia">📖 タイプ図鑑を見る</button>
     <div style="height:10px"></div>
-    <button class="btn ghost" id="mixBtn1">🤝 友達と混ぜる</button>
+    <button class="btn ghost" id="mixBtn1" data-en="🤝 Mix with friends">🤝 友達と混ぜる</button>
+    <p class="sub" style="font-size:12px;text-align:center;margin-top:18px;line-height:1.6" data-en="*This quiz is just for fun. It has no scientific basis about personality or society.<br>Your answers and results are never sent anywhere. Everything is calculated and saved only on this device.">※この診断はエンタメです。性格や社会のしくみについて、科学的な根拠はありません。<br>回答や結果はどこにも送信されず、この端末の中だけで計算・保存されます。</p>
   </section>
 
   <!-- QUIZ -->
@@ -127,38 +152,38 @@
 
   <!-- MIX -->
   <section id="mix" class="hidden">
-    <span class="tag">友達と混ぜるモード</span>
-    <h1>🤝 この仲間だけで<br>社会を作ったら？</h1>
-    <p class="sub" style="margin-top:0">2〜5人のコードを入れると、その人たちだけで作った社会をシミュレーションします。コードは診断結果の画面に出ています。</p>
+    <span class="tag" data-en="Mix with friends">友達と混ぜるモード</span>
+    <h1 data-en="🤝 What if only your group<br>built a society?">🤝 この仲間だけで<br>社会を作ったら？</h1>
+    <p class="sub" style="margin-top:0" data-en="Enter codes for 2–5 people to simulate a society made only of them. Each person's code is shown on their results screen.">2〜5人のコードを入れると、その人たちだけで作った社会をシミュレーションします。コードは診断結果の画面に出ています。</p>
     <div class="card">
-      <div class="k" style="font-weight:700">メンバー <span class="sub" id="mixNum"></span></div>
+      <div class="k" style="font-weight:700"><span data-en="Members">メンバー</span> <span class="sub" id="mixNum"></span></div>
       <div id="mixMembers"></div>
       <div id="mixAdd">
-        <input class="inp" id="mixName" maxlength="10" placeholder="名前(例:ゆか)">
-        <input class="inp" id="mixCode" maxlength="6" placeholder="コード6文字(例:K3F9QA)" autocapitalize="characters" autocomplete="off" style="font-family:ui-monospace,Menlo,monospace;letter-spacing:3px">
+        <input class="inp" id="mixName" maxlength="10" placeholder="名前(例:ゆか)" data-en-ph="Name (e.g. Alex)">
+        <input class="inp" id="mixCode" maxlength="6" placeholder="コード6文字(例:K3F9QA)" data-en-ph="6-character code (e.g. K3F9QA)" autocapitalize="characters" autocomplete="off" style="font-family:ui-monospace,Menlo,monospace;letter-spacing:3px">
         <div class="err" id="mixErr"></div>
-        <button class="btn ghost" id="mixAddBtn">＋ メンバーに追加</button>
+        <button class="btn ghost" id="mixAddBtn" data-en="＋ Add member">＋ メンバーに追加</button>
       </div>
     </div>
-    <button class="btn" id="mixGo">混ぜてみる！</button>
+    <button class="btn" id="mixGo" data-en="Mix it!">混ぜてみる！</button>
     <div id="mixResult"></div>
     <div style="height:14px"></div>
-    <button class="btn ghost" id="mixBack">← 戻る</button>
+    <button class="btn ghost" id="mixBack" data-en="← Back">← 戻る</button>
   </section>
 
   <!-- ZUKAN -->
   <section id="zukan" class="hidden">
-    <span class="tag">全61タイプ</span>
-    <h1>📖 タイプ図鑑</h1>
-    <p class="sub" style="margin-top:0">それぞれのタイプが全人類になったら、社会はどうなる？ タップで詳しく見られます。<br><span style="font-size:12px">※年数はそのタイプの代表的な人で計算した目安です。あなたの結果とは少し違うことがあります。</span></p>
+    <span class="tag" data-en="All 61 types">全61タイプ</span>
+    <h1 data-en="📖 Type Encyclopedia">📖 タイプ図鑑</h1>
+    <p class="sub" style="margin-top:0" data-en="What happens if each type became all of humanity? Tap a card for details.<br><span style='font-size:12px'>*Years are estimates for a typical person of that type, so they may differ slightly from your own result.</span>">それぞれのタイプが全人類になったら、社会はどうなる？ タップで詳しく見られます。<br><span style="font-size:12px">※年数はそのタイプの代表的な人で計算した目安です。あなたの結果とは少し違うことがあります。</span></p>
     <div class="card" style="padding:14px 16px">
-      集めたタイプ：<span class="counter" id="zCount"></span>
-      <div class="sub" style="font-size:12px">自分の結果は自動で登録。友達のタイプは「見つけた！」で登録できます(この端末だけに保存)。</div>
+      <span data-en="Types collected: ">集めたタイプ：</span><span class="counter" id="zCount"></span>
+      <div class="sub" style="font-size:12px" data-en="Your own result is added automatically. Add your friends' types with “Found it!” (saved on this device only).">自分の結果は自動で登録。友達のタイプは「見つけた！」で登録できます(この端末だけに保存)。</div>
     </div>
     <div class="chipbar" id="zFilter"></div>
     <div id="zList"></div>
     <div style="height:14px"></div>
-    <button class="btn ghost" id="zBack">← 戻る</button>
+    <button class="btn ghost" id="zBack" data-en="← Back">← 戻る</button>
   </section>
 
 </div>
@@ -476,7 +501,7 @@ function buildTypes(){
     const a={c:50,p:50,r:50,s:50,d:50,q:50}; a[k1]=di==="hi"?85:15; a[k2]=dj==="hi"?85:15;
     TYPES.push(makeTypeInfo(++n,`${k1}-${di}|${k2}-${dj}`,pairName(k1,di,k2,dj),a,[[k1,di],[k2,dj]]));
   }
-  TYPES.push(makeTypeInfo(++n,"balanced","「バランス型」の平均的ニンゲン",{c:50,p:50,r:50,s:50,d:50,q:50},[]));
+  TYPES.push(makeTypeInfo(++n,"balanced",L("「バランス型」の平均的ニンゲン","The Perfectly Average Human"),{c:50,p:50,r:50,s:50,d:50,q:50},[]));
   return TYPES;
 }
 function makeTypeInfo(no,key,name,a,traits){
@@ -499,9 +524,9 @@ function makeTypeInfo(no,key,name,a,traits){
 let zFilter="all";
 function openZukan(focusKey){
   buildTypes();
-  const chips=[["all","すべて"]];
+  const chips=[["all",L("すべて","All")]];
   AXIS_ORDER.forEach(k=>{ chips.push([k+"-hi",AXES[k].hi]); chips.push([k+"-lo",AXES[k].lo]); });
-  chips.push(["got","集めた"]);
+  chips.push(["got",L("集めた","Collected")]);
   $("zFilter").innerHTML=chips.map(([v,l])=>`<button class="fchip ${zFilter===v?"on":""}" data-v="${v}">${l}</button>`).join("");
   $("zFilter").querySelectorAll(".fchip").forEach(b=>b.onclick=()=>{ zFilter=b.dataset.v; openZukan(); });
   renderZukan(focusKey);
@@ -521,16 +546,16 @@ function renderZukan(openKey){
     const isMe=t.key===me, isGot=got.includes(t.key);
     return `<div class="tcard ${isMe?"mine":""}" data-key="${t.key}">
       <div class="thead"><span class="tno">No.${t.no}</span>
-        <span class="tname">${t.name}${isMe?'<span class="mark me">あなた</span>':isGot?'<span class="mark got">発見済み</span>':""}</span>
+        <span class="tname">${t.name}${isMe?'<span class="mark me">'+L("あなた","You")+'</span>':isGot?'<span class="mark got">'+L("発見済み","Found")+'</span>':""}</span>
         <span class="tlife" style="color:${lifeColor(t.life)}">${fmtLife(t.life)}</span></div>
       <div class="tbody ${t.key===openKey?"":"hidden"}">
-        <div class="k">社会の終わり方</div><div>${t.crit?`「${t.crit}」で崩壊`:"崩壊しない(しぶとく続く)"}</div>
-        <div class="k">一番の強み</div><div>${t.best}</div>
-        <div class="k">こんなことが起きる</div><div>${t.evs.map(e=>"・"+e).join("<br>")}</div>
-        ${t.comp?`<div class="k">足りないのは…</div><div>${t.comp}</div>`:""}
-        ${isMe?"":`<button class="gotbtn ${isGot?"on":""}" data-got="${t.key}">${isGot?"✓ 見つけた":"友達がこのタイプだった！ → 見つけた！"}</button>`}
+        <div class="k">${L("社会の終わり方","How society ends")}</div><div>${t.crit?L(`「${t.crit}」で崩壊`,`Collapses from ${t.crit}`):L("崩壊しない(しぶとく続く)","Never collapses (it hangs in there)")}</div>
+        <div class="k">${L("一番の強み","Biggest strength")}</div><div>${t.best}</div>
+        <div class="k">${L("こんなことが起きる","What happens")}</div><div>${t.evs.map(e=>"・"+e).join("<br>")}</div>
+        ${t.comp?`<div class="k">${L("足りないのは…","What's missing...")}</div><div>${t.comp}</div>`:""}
+        ${isMe?"":`<button class="gotbtn ${isGot?"on":""}" data-got="${t.key}">${isGot?L("✓ 見つけた","✓ Found"):L("友達がこのタイプだった！ → 見つけた！","A friend is this type! → Found it!")}</button>`}
       </div></div>`;
-  }).join(""):`<p class="sub" style="text-align:center">まだありません</p>`;
+  }).join(""):`<p class="sub" style="text-align:center">${L("まだありません","Nothing yet")}</p>`;
   $("zList").querySelectorAll(".thead").forEach(h=>h.onclick=()=>h.nextElementSibling.classList.toggle("hidden"));
   $("zList").querySelectorAll(".gotbtn").forEach(b=>b.onclick=e=>{
     e.stopPropagation();
@@ -558,18 +583,19 @@ function openMix(){
   const saved=store.get("mixMembers",null);
   if(saved) mixMembers=saved;
   const my=store.get("myCode",null);
-  if(my && !mixMembers.some(m=>m.me)) mixMembers.unshift({name:"わたし",code:my,me:true});
+  if(my && !mixMembers.some(m=>m.me)) mixMembers.unshift({name:L("わたし","Me"),code:my,me:true});
   if(my){ const m=mixMembers.find(m=>m.me); if(m) m.code=my; }
   $("mixResult").innerHTML="";
   renderMix(); show("mix");
 }
 function renderMix(){
+  mixMembers.forEach(m=>{ if(m.me) m.name=L("わたし","Me"); });
   store.set("mixMembers",mixMembers);
-  $("mixNum").textContent=`${mixMembers.length} / 5人`;
+  $("mixNum").textContent=L(`${mixMembers.length} / 5人`,`${mixMembers.length} / 5`);
   $("mixMembers").innerHTML=mixMembers.length?mixMembers.map((m,i)=>{
     const a=decodeCode(m.code);
-    return `<div class="mem"><span class="nm">${esc(m.name)}<span class="tp">${a?typeName(a):""}</span></span><button class="x" data-i="${i}" aria-label="削除">×</button></div>`;
-  }).join(""):`<p class="sub">まだ誰もいません。まず自分も診断すると、自動で入ります。</p>`;
+    return `<div class="mem"><span class="nm">${esc(m.name)}<span class="tp">${a?typeName(a):""}</span></span><button class="x" data-i="${i}" aria-label="${L("削除","Remove")}">×</button></div>`;
+  }).join(""):`<p class="sub">${L("まだ誰もいません。まず自分も診断すると、自動で入ります。","No one yet. Take the quiz yourself first, and you'll be added automatically.")}</p>`;
   $("mixMembers").querySelectorAll(".x").forEach(b=>b.onclick=()=>{ mixMembers.splice(+b.dataset.i,1); renderMix(); });
   $("mixAdd").style.display=mixMembers.length>=5?"none":"block";
   $("mixGo").disabled=mixMembers.length<2;
@@ -577,9 +603,9 @@ function renderMix(){
 }
 function addMember(){
   const name=$("mixName").value.trim(), code=$("mixCode").value.trim().toUpperCase();
-  if(!name){ $("mixErr").textContent="名前を入れてください"; return; }
-  if(!decodeCode(code)){ $("mixErr").textContent="コードは英数字6文字です。もう一度確認してください"; return; }
-  if(mixMembers.some(m=>m.name===name)){ $("mixErr").textContent="同じ名前の人がいます。少し変えてください"; return; }
+  if(!name){ $("mixErr").textContent=L("名前を入れてください","Please enter a name"); return; }
+  if(!decodeCode(code)){ $("mixErr").textContent=L("コードは英数字6文字です。もう一度確認してください","Codes are 6 letters/numbers. Please check again"); return; }
+  if(mixMembers.some(m=>m.name===name)){ $("mixErr").textContent=L("同じ名前の人がいます。少し変えてください","Someone already has that name. Please change it a little"); return; }
   mixMembers.push({name,code}); $("mixErr").textContent=""; $("mixName").value=""; $("mixCode").value="";
   renderMix();
 }
@@ -618,8 +644,8 @@ function runMix(){
     if(hi.a[k]-lo.a[k]>=40) extra.push({y:2+i,g:"mid",tx:FRICTION[k].replace("{hi}",esc(hi.name)).replace("{lo}",esc(lo.name)),st:hi.a[k]-lo.a[k]});
   });
   SECTORS.forEach((s,i)=>{
-    const L=lead[s.k], mean=per.reduce((t,m)=>t+m.sc[s.k],0)/per.length;
-    if(L.sc[s.k]>=60 && mean<50) extra.push({y:3+i,g:"good",tx:`${esc(L.name)}のおかげで、「${s.name}」がなんとか回る。`});
+    const Ld=lead[s.k], mean=per.reduce((t,m)=>t+m.sc[s.k],0)/per.length;
+    if(Ld.sc[s.k]>=60 && mean<50) extra.push({y:3+i,g:"good",tx:L(`${esc(Ld.name)}のおかげで、「${s.name}」がなんとか回る。`,`Thanks to ${esc(Ld.name)}, ${s.name} somehow keeps going.`)});
   });
   const tl=base.concat(extra.sort((x,y)=>(y.st||0)-(x.st||0)).slice(0,6)).sort((x,y)=>(+x.y)-(+y.y)).concat([end]);
   // もし誰かがいなかったら
@@ -635,40 +661,71 @@ function runMix(){
   const solo=per.map(m=>({name:m.name,life:lifespan(m.sc)}));
 
   $("mixResult").innerHTML=`<div class="fade">
-    <h2>🌍 この${per.length}人だけの社会</h2>
+    <h2>🌍 ${L(`この${per.length}人だけの社会`,`A society of just these ${per.length}`)}</h2>
     <div class="card">
-      <p class="sub" style="text-align:center;margin:0">社会が続く期間</p>
+      <p class="sub" style="text-align:center;margin:0">${L("社会が続く期間","Society lasts")}</p>
       <div class="lifespan"><div class="num ${life===Infinity?"forever":""}">${fmtLife(life)}</div></div>
-      <p class="sub" style="text-align:center;margin-bottom:0">ひとりずつ全人類だった場合：${solo.map(x=>`${esc(x.name)} ${fmtLife(x.life)}`).join(" / ")}</p>
+      <p class="sub" style="text-align:center;margin-bottom:0">${L("ひとりずつ全人類だった場合：","If each person alone were everyone: ")}${solo.map(x=>`${esc(x.name)} ${fmtLife(x.life)}`).join(" / ")}</p>
     </div>
     ${lv(mvp.life)<lv(life)?`<div class="card" style="text-align:center;border-color:var(--accent)">
-      <div class="sub">この社会のMVP</div>
+      <div class="sub">${L("この社会のMVP","MVP of this society")}</div>
       <div class="typename">🏆 ${esc(mvp.name)}</div>
-      <p class="sub" style="margin-bottom:0">${esc(mvp.name)}がいないと、社会は${fmtLife(mvp.life)}で終わってしまう</p>
+      <p class="sub" style="margin-bottom:0">${L(`${esc(mvp.name)}がいないと、社会は${fmtLife(mvp.life)}で終わってしまう`,`Without ${esc(mvp.name)}, society would end in ${fmtLife(mvp.life)}`)}</p>
     </div>`:""}
-    <h2>🧑‍🔧 分野ごとの担当</h2>
+    <h2>🧑‍🔧 ${L("分野ごとの担当","Who handles what")}</h2>
     <div class="card">
       ${SECTORS.map(s=>`<div class="role"><span>${s.name}</span><span class="who">${esc(lead[s.k].name)}</span><span class="val" style="color:${color(gs[s.k])};font-weight:700;text-align:right">${gs[s.k]}</span></div>`).join("")}
-      <p class="sub" style="margin-bottom:0;font-size:12px">数字はこの社会のスコア。一番得意な人が担当します。</p>
+      <p class="sub" style="margin-bottom:0;font-size:12px">${L("数字はこの社会のスコア。一番得意な人が担当します。","Numbers are this society's scores. The person best at each area takes charge.")}</p>
     </div>
-    <h2>📜 この仲間の社会・年表</h2>
+    <h2>📜 ${L("この仲間の社会・年表","Your group's timeline")}</h2>
     <div class="card"><div class="timeline">
-      ${tl.map(e=>`<div class="ev ${e.g}"><div class="yr">${e.y}年目</div><div class="tx">${e.tx}</div></div>`).join("")}
+      ${tl.map(e=>`<div class="ev ${e.g}"><div class="yr">${yrLabel(e.y)}</div><div class="tx">${e.tx}</div></div>`).join("")}
     </div></div>
-    <h2>😱 もし誰かがいなかったら…</h2>
+    <h2>😱 ${L("もし誰かがいなかったら…","What if someone wasn't there...")}</h2>
     <div class="card">
-      ${without.map(w=>`<p style="margin:6px 0"><b>${esc(w.name)}</b>がいなかったら → <b style="color:${lv(w.life)<lv(life)?"var(--bad)":"var(--good)"}">${fmtLife(w.life)}</b>${w.life===Infinity?"":`<span class="sub">(${w.crit}で崩壊)</span>`}${lv(w.life)>lv(life)?`<span class="sub"> …いないほうが長続き!?</span>`:""}</p>`).join("")}
+      ${without.map(w=>`<p style="margin:6px 0">${L(`<b>${esc(w.name)}</b>がいなかったら → `,`Without <b>${esc(w.name)}</b> → `)}<b style="color:${lv(w.life)<lv(life)?"var(--bad)":"var(--good)"}">${fmtLife(w.life)}</b>${w.life===Infinity?"":`<span class="sub">${L(`(${w.crit}で崩壊)`,` (collapses from ${w.crit})`)}</span>`}${lv(w.life)>lv(life)?`<span class="sub">${L(" …いないほうが長続き!?"," ...it lasts longer without them!?")}</span>`:""}</p>`).join("")}
     </div>
-    <button class="btn ghost" id="mixCopy">結果をテキストでコピー</button>
+    <button class="btn ghost" id="mixCopy">${L("結果をテキストでコピー","Copy result as text")}</button>
   </div>`;
-  const txt=`【全人類わたし化シミュレーター・友達と混ぜるモード】\n${per.map(m=>m.name).join("・")}だけの社会は ${fmtLife(life)} 続く！\n${lv(mvp.life)<lv(life)?"MVPは "+mvp.name+"\n":""}https://yume-dream-beep.github.io/EveryoneIsMe/`;
-  $("mixCopy").onclick=async()=>{ try{ await navigator.clipboard.writeText(txt); toast("コピーしました！"); }catch(e){ toast("コピーできませんでした"); } };
+  const txt=L(`【全人類わたし化シミュレーター・友達と混ぜるモード】\n${per.map(m=>m.name).join("・")}だけの社会は ${fmtLife(life)} 続く！\n${lv(mvp.life)<lv(life)?"MVPは "+mvp.name+"\n":""}#全人類わたし化\nhttps://yume-dream-beep.github.io/EveryoneIsMe/`,`[EveryoneIsMe - Mix with friends]\nA society of just ${per.map(m=>m.name).join(", ")} lasts ${fmtLife(life)}!\n${lv(mvp.life)<lv(life)?"MVP: "+mvp.name+"\n":""}#EveryoneIsMe\nhttps://yume-dream-beep.github.io/EveryoneIsMe/en/`);
+  $("mixCopy").onclick=async()=>{ try{ await navigator.clipboard.writeText(txt); toast(L("コピーしました！","Copied!")); }catch(e){ toast(L("コピーできませんでした","Couldn't copy")); } };
   setTimeout(()=>$("mixResult").scrollIntoView({behavior:"smooth"}),60);
+}
+
+// ===== 言語切り替え(日本語 / English) =====
+// データの日本語文をキーにした英訳表。英訳がない文は日本語のまま表示される
+const EN_DICT={"協調性": "Cooperation", "和を大事にする": "Team Player", "我が道を行く": "Lone Wolf", "マイペース": "Solo", "協調": "Team", "計画性": "Planning", "計画魔": "Planner", "その場のノリ": "Spontaneous", "ノリ": "Flow", "計画": "Plan", "冒険心": "Daring", "冒険家": "Adventurer", "石橋を叩く": "Play-It-Safe", "慎重": "Careful", "冒険": "Bold", "社交性": "Sociability", "人が好き": "People Person", "ひとり時間大好き": "Homebody", "ひとり": "Alone", "社交": "Social", "奉仕心": "Helpfulness", "縁の下の力持ち": "Unsung Hero", "自分ファースト": "Me-First", "自分優先": "Me first", "人のため": "Others", "好奇心": "Curiosity", "新しいもの好き": "Trendsetter", "いつもの安心派": "Creature of Habit", "安定": "Familiar", "新しいもの": "New", "みんなの意見をまとめて、輪をつくってくれる": "brings everyone's opinions together and keeps the group united", "空気を読まずに「それ、おかしくない？」と言ってくれる": "ignores the mood and says, \"Wait, isn't this weird?\"", "何年も先を見て、コツコツ準備してくれる": "looks years ahead and prepares, little by little", "予定外のことにも「まあ何とかなる」と即対応してくれる": "handles surprises on the spot with \"Eh, it'll work out\"", "失敗を恐れず、新しいことに飛び込んでくれる": "dives into new things without fear of failure", "危ないことに「ちょっと待って」とブレーキをかけてくれる": "hits the brakes on risky ideas with \"Hold on a sec\"", "人と人をつなぎ、場を盛り上げてくれる": "connects people and livens up the room", "一人で黙々と、集中して作業してくれる": "works quietly and focused, all alone", "誰もやりたがらない仕事を、黙って引き受けてくれる": "quietly takes on the jobs nobody else wants", "自分の幸せを大事にして、無理しすぎない手本を見せてくれる": "shows everyone how to value their own happiness and not overdo it", "新しいアイデアや発明をどんどん持ち込んでくれる": "keeps bringing in new ideas and inventions", "昔からのやり方や技術を大切に守り続けてくれる": "carefully protects old traditions and skills", "町内会のゴミ当番が回ってきた。でも今日は大雨。": "It's your turn for neighborhood trash duty. But it's pouring rain today.", "雨でもちゃんとやる": "Do it anyway, rain or not", "隣の人に代わってもらえないか聞いてみる": "Ask the neighbor if they can swap with you", "誰も見てないし、来週まとめてやる": "Nobody's watching. I'll do it next week", "休みの日の予定は？": "Your plans for a day off?", "1週間前から決めてある": "Decided a week in advance", "友達に誘われたら行く": "Go if friends invite me", "起きてから考える": "Figure it out after I wake up", "職場で、誰もやりたがらない仕事が出てきた。": "A task nobody wants to do comes up at work.", "「じゃあ私が」と手を挙げる": "Raise my hand: \"Fine, I'll do it\"", "くじ引きで公平に決めようと提案する": "Suggest drawing lots to keep it fair", "目を合わせないようにする": "Avoid eye contact", "知らない国に1か月住めるチャンス！ ただし準備期間は3日。": "A chance to live in a foreign country for a month! But you only have 3 days to prepare.", "即決で行く": "Say yes on the spot", "気になるけど、まず下調べしてから": "Interested, but I'll research first", "今の生活が好きなので断る": "I like my life as it is. Pass", "飲み会に誘われた。知り合いは1人だけ。": "You're invited to a party. You only know one person there.", "新しい友達ができるかも。行く！": "I might make new friends. I'm in!", "行くけど、その1人と端っこで話す": "Go, but stay in the corner with that one person", "家で好きなことをしたいので断る": "Pass. I'd rather do my own thing at home", "会議で、自分と違う意見が多数派だった。": "In a meeting, the majority disagrees with you.", "みんなに合わせる": "Go along with everyone", "納得いくまで反論する": "Argue until I'm convinced", "黙ってるけど、心の中では反対": "Stay quiet, but disagree inside", "新しいアプリやサービスが出たら？": "A new app or service comes out. You...", "すぐ試す": "Try it right away", "評判を見てから": "Wait for the reviews", "今使ってるもので十分": "What I use now is good enough", "臨時収入で100万円が入った！": "You get a surprise windfall of $10,000!", "投資や新しい挑戦に使う": "Invest it or use it for a new challenge", "半分使って、半分とっておく": "Spend half, save half", "全部貯金する": "Save it all", "道で困っていそうな観光客を見かけた。": "You see a tourist who looks lost.", "自分から声をかける": "Go up and offer help", "目が合ったら助ける": "Help if we make eye contact", "誰かが助けるだろう": "Someone else will help", "チームで作業するなら？": "When working in a team, you prefer...", "みんなで相談しながら進めたい": "Talking things through together", "役割だけ決めて、あとは各自で": "Split up roles, then everyone does their own part", "正直、一人でやったほうが早い": "Honestly, it's faster to do it alone", "子どもの頃の夏休みの宿題は？": "As a kid, your summer homework was...", "計画通り毎日少しずつ": "A little every day, as planned", "最初の数日で一気に終わらせた": "Done in the first few days", "最終日に泣きながらやった": "Finished in tears on the last day", "「いつものやり方を変えよう」と提案されたら？": "Someone suggests, \"Let's change the usual way of doing things.\"", "ワクワクする。やってみよう！": "Exciting. Let's try it!", "メリット次第かな": "Depends on the benefits", "今のままで回ってるなら変えたくない": "If it works now, I don't want to change it", "夜中に「明日、急にシフト入れる？」と頼まれた。": "Late at night: \"Can you suddenly cover a shift tomorrow?\"", "困ってるなら入る": "If they're in trouble, I'll do it", "予定次第で考える": "Depends on my plans", "断る。自分の時間が大事": "No. My time matters", "食料": "Food", "誰も早起きして畑に行かない。スーパーの棚が空っぽに。": "Nobody gets up early to work the fields. Supermarket shelves go empty.", "全員がまじめに畑仕事。食料自給率200%を達成。": "Everyone farms diligently. Food self-sufficiency hits 200%.", "医療": "Healthcare", "夜勤をやりたい医者がいない。病院が平日の昼だけ営業に。": "No doctor wants night shifts. Hospitals open only on weekday afternoons.", "医療が超充実。平均寿命が100歳を突破。": "Healthcare is amazing. Average life expectancy passes 100.", "インフラ・ゴミ": "Infrastructure", "ゴミ当番を全員がスルー。街がゴミの山に。": "Everyone skips trash duty. The city turns into a mountain of garbage.", "街はピカピカ。道にゴミひとつ落ちていない。": "The city sparkles. Not a single piece of trash on the streets.", "人口・恋愛": "Population & Love", "誰も告白しない。出生数が激減する。": "Nobody confesses their feelings. The birth rate plummets.", "恋愛ブームでベビーラッシュ到来。": "A romance boom brings a baby boom.", "防災": "Disaster Prep", "避難訓練に誰も来ない。台風で大混乱に。": "Nobody shows up to evacuation drills. A typhoon causes total chaos.", "防災が完璧。大地震でも被害はほぼゼロ。": "Disaster prep is perfect. Even a big earthquake causes almost no damage.", "経済": "Economy", "誰も営業も起業もしない。お店が減り、経済がゆっくり止まる。": "Nobody sells or starts a business. Shops close and the economy slowly stops.", "あちこちで起業ブーム。商店街が大にぎわい。": "A startup boom everywhere. Main streets are bustling.", "技術革新": "Innovation", "新しいことをやる人がいない。スマホが10年前のまま。": "Nobody tries anything new. Smartphones stay 10 years old.", "発明ラッシュ。空飛ぶ車が実用化。": "An invention rush. Flying cars become real.", "治安": "Public Safety", "全員が「自分くらいいいか」と思い、ルール破りが日常に。": "Everyone thinks \"Just me won't hurt,\" and breaking rules becomes normal.", "犯罪がほぼゼロに。家に鍵をかける人がいなくなる。": "Crime drops to almost zero. People stop locking their doors.", "政治・合意": "Politics & Consensus", "話し合いがスムーズで、法律が秒で決まる。": "Discussions go smoothly. Laws get passed in seconds.", "文化・娯楽": "Culture & Fun", "新しい音楽も映画も生まれず、毎日が少し退屈に。": "No new music or movies are made. Every day gets a little boring.", "毎週どこかでお祭り。世界一楽しい社会に。": "A festival somewhere every week. The most fun society in the world.", "コンビニのおにぎりが1個3000円になる。": "A convenience-store rice ball now costs $30.", "家庭菜園が「最後の希望」と呼ばれる。": "Home vegetable gardens are called \"our last hope.\"", "給食がフルコースになる。": "School lunch becomes a full-course meal.", "野菜が余りすぎて、隣の国に配り始める。": "So many vegetables are left over that we start giving them to other countries.", "「病院は3か月待ち」が当たり前になる。": "A 3-month wait for the hospital becomes normal.", "風邪をひいたら、ネットで調べて自力で治すしかない。": "Catch a cold? Look it up online and cure yourself.", "病院の待ち時間がゼロに。健康診断がちょっとしたイベントになる。": "Zero waiting time at hospitals. Checkups become a fun little event.", "医者の数が患者の数を超える。": "There are more doctors than patients.", "道の穴に「注意」の看板が立つだけで、穴は10年そのまま。": "A \"Caution\" sign goes up next to the pothole. The pothole stays for 10 years.", "駅のエスカレーターが、全部「点検中」のまま止まっている。": "Every escalator at the station is stuck on \"Under inspection.\"", "電車が1秒も遅れない。遅れたら国民的ニュースになる。": "Trains are never even 1 second late. If one is, it's national news.", "公衆トイレが、ホテル並みにきれいになる。": "Public restrooms become as clean as hotels.", "小学校がどんどん閉校し、遊園地の客は大人だけに。": "Elementary schools keep closing. Only adults go to amusement parks.", "「子どもを見かけたら幸運」という言い伝えが生まれる。": "A saying is born: \"Seeing a child brings good luck.\"", "公園が子どもであふれ、すべり台に行列ができる。": "Parks overflow with kids. There's a line for the slide.", "街のあちこちで毎週のように結婚式。": "Weddings everywhere in town, almost every week.", "非常持ち出し袋の中身が、全部おやつ。": "Everyone's emergency kit is full of snacks.", "防災訓練の参加者が、毎年ひとりだけ。": "Only one person shows up to the disaster drill every year.", "全家庭に3年分の備蓄。むしろ置き場所に困る。": "Every home has 3 years of supplies. Finding space for it is the real problem.", "台風が来ても全員が落ち着いて避難し、避難所がちょっとしたキャンプ場になる。": "When a typhoon hits, everyone calmly evacuates and the shelter feels like a campsite.", "商店街のシャッターが、ほとんど閉まったまま。": "Most shop shutters on main street stay closed.", "「いらっしゃいませ」を言える人が絶滅しかける。": "People who can say \"Welcome!\" to customers are nearly extinct.", "全員が副業を3つ持っている。": "Everyone has 3 side jobs.", "商店街の福引きが、毎日開催される。": "Main street holds a prize raffle every single day.", "ガラケーが「最新機種」として売られ続ける。": "Flip phones are still sold as \"the latest model.\"", "FAXが、いまだに国の公式連絡手段。": "Fax is still the government's official way to communicate.", "家事ロボットが普及して、掃除という言葉が死語になる。": "House robots spread, and the word \"cleaning\" becomes obsolete.", "毎朝起きると、新しい発明品のニュースが10件届く。": "Every morning, you wake up to 10 news stories about new inventions.", "列に割り込むのが「普通」になる。": "Cutting in line becomes \"normal.\"", "自転車の盗難保険が、生活必需品になる。": "Bike theft insurance becomes a daily necessity.", "落とした財布が、中身ごと3分で戻ってくる。": "A lost wallet comes back in 3 minutes, with everything still inside.", "警察官の仕事が、道案内だけになる。": "The only job left for police officers is giving directions.", "国会が、毎回定時で終わる。": "Parliament always finishes on time.", "マンションの管理組合の話し合いが5分で終わる。": "The apartment owners' meeting ends in 5 minutes.", "カラオケの人気曲ランキングが、50年変わらない。": "The karaoke top songs chart hasn't changed in 50 years.", "映画館で上映されるのが、すべて昔の名作のリバイバル。": "Movie theaters only show re-releases of old classics.", "人口より芸人の数が多くなる。": "There are more comedians than people.", "道を歩けば、どこかでストリートライブをやっている。": "Walk down any street and someone is playing live music.", "小さな地震や台風のたびに、ニュースで毎回「想定外でした」と言われる。": "Every small earthquake or typhoon, the news says \"This was unexpected.\"", "非常食や水を備蓄している家がほとんどない。": "Almost no homes have emergency food or water stocked.", "ハザードマップを見たことがある人がいない。": "Nobody has ever looked at a hazard map.", "警報が出ても「自分は大丈夫でしょ」と誰も避難しない。": "Even when alarms go off, nobody evacuates: \"I'll be fine.\"", "川の近くや崖の上に、景色がいいからと家が建ち並ぶ。": "Houses line the riverbanks and cliff tops because the views are nice.", "避難所でみんなが好き勝手に動き、物資の配給が大混乱。": "At the shelter, everyone does their own thing and supply handouts turn into chaos.", "自治会の防災訓練が「各自でやっといて」で終わる。": "The neighborhood disaster drill ends with \"Just do it on your own.\"", "数百年に一度の巨大地震が直撃。備えのない社会は立ち直れず、文明は幕を下ろした…": "A once-in-centuries earthquake hits. With no preparation, society can't recover and civilization comes to an end...", "農家の跡継ぎがいない村が、少しずつ増えていく。": "More and more villages have no one to take over the farms.", "畑仕事は大変なので、みんなやめてしまう。": "Farming is hard work, so everyone quits.", "収穫の手伝いを頼んでも、誰も来ない。": "Ask for help with the harvest, and nobody comes.", "種をまく時期を誰も覚えていない。": "Nobody remembers when to plant the seeds.", "「来年の分」の種や備蓄を誰も残していない。": "Nobody saves seeds or supplies \"for next year.\"", "農家同士が協力せず、壊れた用水路がそのまま。": "Farmers don't cooperate, so broken irrigation canals stay broken.", "野菜の出荷ルールがバラバラで、流通が回らない。": "Everyone ships vegetables by their own rules, and distribution breaks down.", "ある年の大凶作をきっかけに食料が尽き、社会は終わった…": "One year, a terrible harvest wipes out the food supply. Society comes to an end...", "病院の待ち時間が、毎年少しずつ長くなっていく。": "Hospital waiting times get a little longer every year.", "夜勤や救急当番を引き受ける人がいない。": "Nobody takes night shifts or ER duty.", "医者を目指す人が「しんどそう」で激減する。": "Fewer people become doctors because \"it looks exhausting.\"", "薬の在庫管理が適当で、必要なときに薬がない。": "Medicine stock is managed carelessly, so there's never any when you need it.", "健康診断を予約する人がいない。": "Nobody books their health checkups.", "新しい治療法を研究する人がいない。": "Nobody researches new treatments.", "医療が100年前の水準から進歩しない。": "Medicine is stuck at the level of 100 years ago.", "新しい感染症が流行。治せる人がいないまま、社会は終わった…": "A new infectious disease spreads. With no one able to cure it, society comes to an end...", "切れた街灯や道の穴が、そのまま放置され始める。": "Broken streetlights and potholes start being left as they are.", "ゴミ当番も道路の修理も、全員が「誰かがやるでしょ」。": "Trash duty, road repairs... everyone says \"Someone else will do it.\"", "下水道の掃除をする人がいなくなる。": "Nobody cleans the sewers anymore.", "点検の予定を誰も立てず、壊れてから気づく。": "Nobody schedules inspections, so things are only noticed after they break.", "橋やトンネルの寿命を誰も把握していない。": "Nobody knows how much longer the bridges and tunnels will last.", "工事の分担でもめて、作業が止まる。": "Arguments over who does what bring construction to a halt.", "隣の町と水道をつなぐ話し合いがまとまらない。": "Talks to connect water pipes with the next town never get anywhere.", "水道と電気が止まり、都市に住める場所がなくなった…": "Water and power shut off, and the cities become unlivable...", "結婚式場が、少しずつ閉店し始める。": "Wedding halls start closing, one by one.", "誰も人に会いに出かけず、出会いがない。": "Nobody goes out to meet people, so nobody meets anyone.", "マッチングアプリに登録しても、誰もメッセージを送らない。": "Everyone signs up for dating apps, but nobody sends a message.", "振られるのが怖くて、誰も告白しない。": "Too scared of rejection, nobody confesses their feelings.", "「子育ては不安」と、誰も一歩を踏み出さない。": "\"Raising kids sounds scary,\" and nobody takes the first step.", "結婚しても家事の分担でもめて、長続きしない。": "Even after marrying, couples fight over chores and split up.", "子育てを助け合う仕組みが作られない。": "Nobody creates a system to help each other raise kids.", "最後の世代が年をとり、人類は静かにいなくなった…": "The last generation grows old, and humanity quietly disappears...", "みんなが空気を読みすぎて、誰も「それおかしくない？」と言えない。": "Everyone reads the room so much that nobody can say, \"Isn't this weird?\"", "エレベーターで全員が「お先にどうぞ」と譲り合い、誰も乗れない。": "Everyone at the elevator says \"After you,\" so nobody gets on.", "レストランで全員が「みんなと同じので」と頼むので、売れる料理が1種類だけになる。": "At restaurants everyone orders \"the same as everyone else,\" so only one dish ever sells.", "全員がマイペース。電車の時刻表が意味をなさなくなる。": "Everyone moves at their own pace. Train timetables become meaningless.", "グループLINEが、すべて既読スルーで終わる。": "Every group chat ends with everyone leaving it on read.", "全員が自分ルールで動くので、信号が「目安」扱いになる。": "Everyone follows their own rules, so traffic lights become \"suggestions.\"", "全員の予定が5年先まで埋まり、急なトラブルに誰も対応できない。": "Everyone's schedule is booked 5 years ahead, so nobody can handle sudden trouble.", "旅行には全員が分刻みの予定表を持参。1分の遅れで国が揺れる。": "Everyone brings a minute-by-minute itinerary on trips. A 1-minute delay shakes the nation.", "全国の会議が「とりあえず集まってから考えよう」で始まる。": "Every meeting in the country starts with \"Let's get together first and then think.\"", "旅行の行き先を、全員が空港に着いてから決める。": "Everyone decides where to travel after arriving at the airport.", "誰も間に合わないので、夏休みの宿題という文化が消える。": "Nobody ever finishes on time, so the culture of summer homework disappears.", "全員が一発逆転を狙い、株価が毎日乱高下。": "Everyone goes for the big win, and stock prices swing wildly every day.", "スカイダイビングの予約が3年待ちになる。": "Skydiving reservations have a 3-year waiting list.", "バンジージャンプが、通勤手段のひとつになる。": "Bungee jumping becomes a way to commute.", "誰もリスクを取らず、新しいお店が1軒もできない。": "Nobody takes risks, so not a single new shop opens.", "全員がヘルメットをかぶって散歩するのが普通になる。": "Wearing a helmet for a walk becomes normal.", "「新発売」の商品が誰にも買われず、お店から消える。": "\"New!\" products don't sell and disappear from stores.", "毎晩どこかで飲み会。翌朝の出勤率が下がる。": "Parties every night somewhere. Fewer people make it to work the next morning.", "電車の中は、知らない人同士の雑談で常ににぎやか。": "Trains are always lively with strangers chatting with each other.", "スーパーのレジで店員さんと30分話し込み、行列が店の外まで続く。": "People chat with the cashier for 30 minutes, and the line stretches out the door.", "街から居酒屋が消え、静かすぎて鳥の声がよく聞こえる。": "Bars disappear from town. It's so quiet you can hear the birds.", "ライブ会場は全員「配信で見ます」でガラガラ。": "Concert venues are empty: everyone says \"I'll watch the stream.\"", "全国の飲食店が「おひとりさま席」だけになる。": "Every restaurant in the country only has seats for one.", "全員が人のために働きすぎて、休み方を忘れる。": "Everyone works so hard for others that they forget how to rest.", "「手伝いましょうか？」が多すぎて、手伝いを断るのに一日かかる。": "So many people offer \"Need a hand?\" that turning down help takes all day.", "ボランティア募集に、全人口が応募する。": "The entire population signs up when volunteers are needed.", "「誰かがやるでしょ」が国民の合言葉になる。": "\"Someone else will do it\" becomes the national motto.", "シェアハウスの冷蔵庫から、名前の書いていないプリンが毎日消える。": "An unlabeled pudding disappears from the share-house fridge every day.", "PTA役員のくじ引きが、国家行事になる。": "The school committee lottery becomes a national event.", "全員が新しいことに夢中。古い橋の直し方を誰も覚えていない。": "Everyone is hooked on new things. Nobody remembers how to fix the old bridges.", "流行が3日で終わる。ブームの説明をしているうちに、次のブームが来る。": "Trends last 3 days. By the time you explain one, the next one has arrived.", "全員が新しいアプリを入れすぎて、スマホの容量不足が社会問題に。": "Everyone installs so many new apps that full phone storage becomes a social issue.", "流行語大賞が10年連続で同じ言葉になる。": "The Word of the Year is the same word 10 years in a row.", "テレビ番組の再放送率が95%になる。": "95% of TV shows are reruns.", "給食の献立が100年間変わらない。": "The school lunch menu doesn't change for 100 years.", "全員が思いつきで起業し、全員がほぼ同時に倒産。": "Everyone starts a business on a whim, and they all go bankrupt at almost the same time.", "全員が「自分が正しい」と別々の方向へ冒険に出て、国が散り散りになる。": "Everyone believes \"I'm right\" and sets off on adventures in different directions. The country scatters.", "火星移住計画に全人口が手を挙げる。地球に残る人がいない。": "The entire population volunteers for the Mars colony. Nobody stays on Earth.", "危ない遊びで骨折する人が続出。でも看病してくれる人がいない。": "People keep breaking bones doing risky stunts. But nobody is there to look after them.", "保険の種類が1万種類を超える。": "There are now over 10,000 kinds of insurance.", "100年前の家電がまだ現役。修理屋さんだけが大繁盛。": "Appliances from 100 years ago still work. Only repair shops are booming.", "会議が「様子を見ましょう」で50年続く。": "A meeting that says \"Let's wait and see\" goes on for 50 years.", "飲み会は大人気。でも幹事をやる人がいないので、一度も開催されない。": "Parties are super popular. But nobody organizes them, so not one ever happens.", "全員で相談して決めるので、ランチの店選びに3時間かかる。": "Everyone decides together, so choosing a lunch spot takes 3 hours.", "「今から集まれる人〜！」で、毎晩どこかでパーティーが始まる。": "\"Who can meet up right now?!\" and a party starts somewhere every night.", "毎週新しいフェスが生まれ、カレンダーが祭りで埋まる。": "A new music festival every week. The calendar fills up with festivals.", "隣に住んでいる人の名前を、誰も知らない。": "Nobody knows the name of the person living next door.", "全員が家で一人、新しい趣味を極める。ネットでだけ有名な達人が大量発生。": "Everyone masters a new hobby alone at home. Online-only experts appear in huge numbers.", "誰も見ていない夜中に、なぜか道がきれいになっている。全員が「小人さんの仕業」だと思っている。": "In the middle of the night, when no one is watching, the streets somehow get cleaned. Everyone thinks it's the work of little elves.", "「声をかけて迷惑だったらどうしよう」で、プロポーズが絶滅危惧種に。": "\"What if talking to them bothers them?\" Marriage proposals become an endangered species.", "町内会の当番表が、すでに2150年まで完成している。": "The neighborhood duty roster is already complete until the year 2150.", "全員が自分を犠牲にして譲り合い、誰も得をしないまま全員が疲れ果てる。": "Everyone sacrifices themselves for others. Nobody benefits, and everyone is exhausted.", "ゴミの日を誰も覚えていないし、覚える気もない。": "Nobody remembers trash day, and nobody intends to.", "みんな仲良し。でも面倒な仕事は押し付け合い、毎日じゃんけん大会が開かれる。": "Everyone gets along. But they push the annoying jobs onto each other, so there's a rock-paper-scissors tournament every day.", "火事が起きても、全員が「誰か119番したよね？」と見守るだけ。": "Even when a fire breaks out, everyone just watches: \"Someone called 911, right?\"", "新しいことを始めては3日でやめる。作りかけの建物が国中にあふれる。": "People start new things and quit after 3 days. Half-built buildings fill the country.", "誰かが新しいことを始めると、翌日には全員が同じことをしている。": "When someone starts something new, by the next day everyone is doing the same thing.", "「昔からこうだから」が法律より強くなる。": "\"We've always done it this way\" becomes stronger than the law.", "100年続く老舗が、街の店の9割を占める。": "Shops that have been around for 100 years make up 90% of the town.", "全員が完璧な計画を立てるが、全員の計画がバラバラで一つも実行されない。": "Everyone makes a perfect plan. But all the plans are different, so not one is carried out.", "綿密に計画された宇宙旅行が大成功。月面に初の商店街ができる。": "A carefully planned space trip is a huge success. The first shopping street opens on the Moon.", "待ち合わせ場所に、全員が違う時間に違う場所で待っている。": "Everyone waits at the meeting spot... each at a different time and a different place.", "全員がほどほど。ニュースの見出しが「特に何もなし」の日が年300日。": "Everyone is just okay. 300 days a year, the headline is \"Nothing much happened.\"", "じゃんけんをすると、毎回きっちり全員あいこになる。": "Every game of rock-paper-scissors ends in a tie. Every single time.", "国民の好きな食べ物ランキング1位が「なんでも」。": "The nation's favorite food is \"Anything is fine.\"", "{hi}がみんなの意見をまとめようとするたびに、{lo}が「私は私でやる」と抜け出す。": "Every time {hi} tries to bring everyone together, {lo} slips away: \"I'll do my own thing.\"", "{hi}が作った旅行の予定表を、{lo}が初日に全部無視する。": "{lo} ignores {hi}'s entire travel itinerary on day one.", "{hi}が新しい挑戦を思いつくたびに、{lo}が全力で止めに入る。": "Every time {hi} comes up with a new challenge, {lo} tries their best to stop it.", "{hi}が開く飲み会に、{lo}は毎回「行けたら行く」と返事をして、来ない。": "{hi} throws a party, and {lo} always replies \"I'll come if I can\"... and never comes.", "面倒な仕事を、なぜかいつも{hi}が引き受けている。{lo}はそれに気づいていない。": "Somehow {hi} always ends up doing the annoying jobs. {lo} hasn't noticed.", "{hi}が持ち込む新しい道具を、{lo}が「前のほうが使いやすい」と押し入れにしまう。": "{hi} brings in new gadgets, and {lo} puts them in the closet: \"The old one was easier.\""};
+let LANG=store.get("lang",null)||(/^ja/i.test(navigator.language||"")?"ja":"en");
+function L(ja,en){ return LANG==="en"?en:ja; }
+const I18N_SLOTS=[];
+(function(){
+  const seen=new Set();
+  const walk=o=>{ for(const k in o){ const v=o[k];
+    if(typeof v==="string"){ if(/[ぁ-んァ-ヶ一-龠]/.test(v)) I18N_SLOTS.push([o,k,v]); }
+    else if(v&&typeof v==="object"&&!seen.has(v)){ seen.add(v); walk(v); } } };
+  [AXES,HELPER,QUESTIONS,SECTORS,SECTOR_ALT,COLLAPSE,QUIRKS,BALANCED,FRICTION].forEach(walk);
+})();
+function applyLang(){
+  I18N_SLOTS.forEach(([o,k,v])=>{ o[k]=LANG==="en"&&EN_DICT[v]!==undefined?EN_DICT[v]:v; });
+  document.documentElement.lang=LANG;
+  document.title=L("全人類わたし化シミュレーター","EveryoneIsMe - What if everyone in the world was you?");
+  document.querySelectorAll("[data-en]").forEach(el=>{ if(el.dataset.ja===undefined) el.dataset.ja=el.innerHTML; el.innerHTML=LANG==="en"?el.dataset.en:el.dataset.ja; });
+  document.querySelectorAll("[data-en-ph]").forEach(el=>{ if(el.dataset.jaPh===undefined) el.dataset.jaPh=el.placeholder; el.placeholder=LANG==="en"?el.dataset.enPh:el.dataset.jaPh; });
+  TYPES=null;
+  $("langBtn").textContent=LANG==="en"?"日本語":"English";
+}
+function rerenderView(){
+  const vis=["start","quiz","result","zukan","mix"].find(id=>!$(id).classList.contains("hidden"));
+  if(vis==="quiz") renderQ();
+  else if(vis==="result") finish();
+  else if(vis==="zukan") openZukan();
+  else if(vis==="mix"){ renderMix(); if($("mixResult").innerHTML.trim()) runMix(); }
 }
 
 let idx=0, answers=[];
 const $=id=>document.getElementById(id);
 
+$("langBtn").onclick=()=>{ LANG=LANG==="en"?"ja":"en"; store.set("lang",LANG); applyLang(); rerenderView(); };
 $("zukanBtn1").onclick=()=>openZukan(store.get("me",null));
 $("zBack").onclick=()=>show(zPrev);
 $("mixBtn1").onclick=()=>openMix();
@@ -685,7 +742,7 @@ function renderQ(){
   $("bar").style.width=(idx/QUESTIONS.length*100)+"%";
   const box=$("qbox");
   box.innerHTML=`<div class="card fade"><div class="qtext">${Q.q}</div>${Q.o.map((o,i)=>`<button class="opt" data-i="${i}">${o[0]}</button>`).join("")}</div>`
-    + (idx>0?`<button class="btn ghost" id="backBtn" style="margin-top:6px">← ひとつ戻る</button>`:"");
+    + (idx>0?`<button class="btn ghost" id="backBtn" style="margin-top:6px">${L("← ひとつ戻る","← Back")}</button>`:"");
   box.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
     answers[idx]=+b.dataset.i; idx++;
     if(idx<QUESTIONS.length) renderQ(); else finish();
@@ -693,10 +750,30 @@ function renderQ(){
   if(idx>0) $("backBtn").onclick=()=>{ idx--; renderQ(); };
 }
 
+// 性格の偏りを補正するための値(質問ごとの点数の平均と散らばり)
+// 質問によって点が入りやすい性格・入りにくい性格があるので、
+// 「みんなが適当に答えたら平均50」になるようにそろえる
+const AXIS_STATS=(()=>{
+  const st={}; ["c","p","r","s","d","q"].forEach(k=>st[k]={mean:0,vr:0});
+  QUESTIONS.forEach(Q=>{
+    for(const k in st){
+      const v=Q.o.map(o=>o[1][k]||0);
+      const m=v.reduce((t,x)=>t+x,0)/v.length;
+      st[k].mean+=m; st[k].vr+=v.reduce((t,x)=>t+(x-m)*(x-m),0)/v.length;
+    }
+  });
+  for(const k in st) st[k].sd=Math.sqrt(st[k].vr)||1;
+  return st;
+})();
+const AXIS_SPREAD=19;
 function calcAxes(){
-  const a={c:50,p:50,r:50,s:50,d:50,q:50};
-  answers.forEach((ai,qi)=>{ const eff=QUESTIONS[qi].o[ai][1]; for(const k in eff) a[k]+=eff[k]; });
-  for(const k in a) a[k]=Math.max(3,Math.min(97,a[k]));
+  const raw={c:0,p:0,r:0,s:0,d:0,q:0};
+  answers.forEach((ai,qi)=>{ const eff=QUESTIONS[qi].o[ai][1]; for(const k in eff) raw[k]+=eff[k]; });
+  const a={};
+  for(const k in raw){
+    const z=(raw[k]-AXIS_STATS[k].mean)/AXIS_STATS[k].sd;
+    a[k]=Math.max(3,Math.min(97,Math.round(50+z*AXIS_SPREAD)));
+  }
   return a;
 }
 const clamp=v=>Math.max(0,Math.min(100,Math.round(v)));
@@ -706,12 +783,13 @@ function lifespan(sc){
   if(m>=64) return Infinity;
   return Math.max(3,Math.round(3*Math.pow(1.095,m)));
 }
-const fmtLife=l=>l===Infinity?"1000年以上":`${l}年`;
+const fmtLife=l=>l===Infinity?L("1000年以上","1,000+ years"):L(`${l}年`,`${l} years`);
+const yrLabel=y=>L(`${y}年目`,`Year ${y}`);
 
 function typeName(a){
   const ks=Object.keys(a).sort((x,y)=>Math.abs(a[y]-50)-Math.abs(a[x]-50));
   const lab=k=>a[k]>=50?AXES[k].hi:AXES[k].lo;
-  if(Math.abs(a[ks[0]]-50)<10) return "「バランス型」の平均的ニンゲン";
+  if(Math.abs(a[ks[0]]-50)<10) return L("「バランス型」の平均的ニンゲン","The Perfectly Average Human");
   return pairName(ks[0],a[ks[0]]>=50?"hi":"lo",ks[1],a[ks[1]]>=50?"hi":"lo");
 }
 // タイプ名は軸の並び順(協調性→計画性→冒険心→社交性→奉仕心→好奇心)で固定し、
@@ -719,7 +797,7 @@ function typeName(a){
 const AXIS_ORDER=["c","p","r","s","d","q"];
 function pairName(k1,d1,k2,d2){
   if(AXIS_ORDER.indexOf(k1)>AXIS_ORDER.indexOf(k2)) [k1,d1,k2,d2]=[k2,d2,k1,d1];
-  return `「${AXES[k1][d1]}」×「${AXES[k2][d2]}」タイプ`;
+  return L(`「${AXES[k1][d1]}」×「${AXES[k2][d2]}」タイプ`,`“${AXES[k1][d1]}” × “${AXES[k2][d2]}”`);
 }
 
 function buildTimeline(a,sc,life){
@@ -728,7 +806,7 @@ function buildTimeline(a,sc,life){
     const v=sc[s.k];
     if(v<40){
       let tx=s.lo;
-      if(s.k==="pol") tx = a.s<45 ? "会議で誰も発言しない。法律が1本も決まらない。" : "会議で誰も譲らない。国会が10年間ずっと延長戦。";
+      if(s.k==="pol") tx = a.s<45 ? L("会議で誰も発言しない。法律が1本も決まらない。","Nobody speaks up in meetings. Not a single law gets passed.") : L("会議で誰も譲らない。国会が10年間ずっと延長戦。","Nobody gives an inch in meetings. Parliament goes into overtime for 10 years.");
       ev.push({y:2+Math.round(v/2.5),g:"bad",tx,name:s.name});
       const alt=SECTOR_ALT[s.k]&&SECTOR_ALT[s.k].lo;
       if(alt&&v<30) ev.push({y:6+Math.round(v/2),g:"bad",tx:alt[(seed+s.k.length)%alt.length],name:s.name});
@@ -752,13 +830,13 @@ function buildTimeline(a,sc,life){
   if(!list.some(e=>e.g==="bad")){
     const w=SECTORS.filter(x=>x.lo).sort((x,y)=>sc[x.k]-sc[y.k])[0];
     const yy=Math.min(life===Infinity?60:life-1, 20+sc[w.k]);
-    list.push({y:yy,g:"bad",tx:"少しずつ問題が表に出てくる。"+w.lo});
+    list.push({y:yy,g:"bad",tx:L("少しずつ問題が表に出てくる。","Problems slowly start to show. ")+w.lo});
   }
   if(!list.some(e=>e.g==="good")){
     const b=SECTORS.slice().sort((x,y)=>sc[y.k]-sc[x.k])[0];
-    if(sc[b.k]>=50) list.push({y:Math.max(1,Math.round((100-sc[b.k])/4)),g:"good",tx:"「"+b.name+"」がこの社会の強み。"+b.hi.replace(/。$/,"")+"…とまではいかないが、かなりいい線。"});
+    if(sc[b.k]>=50) list.push({y:Math.max(1,Math.round((100-sc[b.k])/4)),g:"good",tx:L("「"+b.name+"」がこの社会の強み。"+b.hi.replace(/。$/,"")+"…とまではいかないが、かなりいい線。",b.name+" is this society's strength. Not quite \""+b.hi.replace(/\.$/,"")+"\", but pretty close.")});
   }
-  if(list.length<3) list.push({y:10,g:"mid",tx:"特に大きな事件もなく、まずまず平和な日々が続く。"});
+  if(list.length<3) list.push({y:10,g:"mid",tx:L("特に大きな事件もなく、まずまず平和な日々が続く。","Nothing big happens. Fairly peaceful days go on.")});
   list.sort((x,y)=>x.y-y.y);
   if(life!==Infinity){
     const worst=SECTORS.filter(s=>s.crit).sort((x,y)=>sc[x.k]-sc[y.k])[0];
@@ -775,7 +853,7 @@ function buildTimeline(a,sc,life){
     list=list.concat(story.filter(e=>e.y<life)).sort((x,y)=>x.y-y.y);
     list.push({y:life,g:"end",tx:C.end});
   } else {
-    list.push({y:"1000",g:"good",tx:"社会はしぶとく続いていく。たまにケンカしつつも、わりと平和。"});
+    list.push({y:"1000",g:"good",tx:L("社会はしぶとく続いていく。たまにケンカしつつも、わりと平和。","Society hangs in there. A few fights here and there, but mostly peaceful.")});
   }
   return list;
 }
@@ -809,7 +887,7 @@ function complements(a,sc){
     usedPair.add(pair); usedPrimary.add(c.k1+c.di);
     out.push({
       name:pairName(c.k1,c.di,c.k2,c.dj),
-      desc:HELPER[c.k1][c.di]+"。そして、"+HELPER[c.k2][c.dj]+"人。",
+      desc:L(HELPER[c.k1][c.di]+"。そして、"+HELPER[c.k2][c.dj]+"人。","Someone who "+HELPER[c.k1][c.di]+", and "+HELPER[c.k2][c.dj]+"."),
       life:c.life, ups
     });
   }
@@ -825,19 +903,19 @@ function finish(){
   if(life!==Infinity){
     const worst=SECTORS.filter(s=>s.crit).sort((x,y)=>sc[x.k]-sc[y.k])[0];
     const cs=collapseCauses(worst.k,a).slice(0,3);
-    causeCard=`<h2>💥 なぜ「${worst.name}」で崩壊した？</h2>
+    causeCard=`<h2>💥 ${L(`なぜ「${worst.name}」で崩壊した？`,`Why did ${worst.name} collapse?`)}</h2>
     <div class="card">
-      <p class="sub" style="margin-top:0">「${worst.name}」のスコアは <b style="color:var(--bad)">${sc[worst.k]}</b>。社会を支える分野の中で一番低く、ここから崩れました。原因になった性格はこちら：</p>
-      ${cs.map(c=>`<div class="cause"><div class="cause-h">${AXES[c.ax].name}が${c.dir==="hi"?"高い":"低い"}（${c.val}）</div><div class="cause-t">→ ${c.lines[0]}</div></div>`).join("")}
+      <p class="sub" style="margin-top:0">${L(`「${worst.name}」のスコアは <b style="color:var(--bad)">${sc[worst.k]}</b>。社会を支える分野の中で一番低く、ここから崩れました。原因になった性格はこちら：`,`${worst.name} scored <b style="color:var(--bad)">${sc[worst.k]}</b>, the lowest of all the areas that hold society up. This is where things fell apart. The personality traits behind it:`)}</p>
+      ${cs.map(c=>`<div class="cause"><div class="cause-h">${L(`${AXES[c.ax].name}が${c.dir==="hi"?"高い":"低い"}（${c.val}）`,`${c.dir==="hi"?"High":"Low"} ${AXES[c.ax].name} (${c.val})`)}</div><div class="cause-t">→ ${c.lines[0]}</div></div>`).join("")}
     </div>`;
   }
   const color=v=>v<40?"var(--bad)":v<70?"var(--mid)":"var(--good)";
 
   const html=`
   <div class="fade">
-    <span class="tag">シミュレーション結果</span>
+    <span class="tag">${L("シミュレーション結果","Your result")}</span>
     <div class="card">
-      <p class="sub" style="text-align:center;margin:0">あなたは…</p>
+      <p class="sub" style="text-align:center;margin:0">${L("あなたは…","You are...")}</p>
       <div class="typename">${tn}</div>
       <div class="axes" style="margin-top:12px">
         ${Object.keys(AXES).map(k=>`<div class="row"><span>${AXES[k].L}</span><div class="track"><div class="dot" style="left:${a[k]}%"></div></div><span>${AXES[k].R}</span></div>`).join("")}
@@ -845,68 +923,70 @@ function finish(){
     </div>
 
     <div class="card">
-      <p class="sub" style="text-align:center;margin:0">全人類があなただった場合、社会が続く期間</p>
+      <p class="sub" style="text-align:center;margin:0">${L("全人類があなただった場合、社会が続く期間","If everyone in the world were you, society would last")}</p>
       <div class="lifespan"><div class="num ${life===Infinity?"forever":""}">${fmtLife(life)}</div></div>
-      <p class="sub" style="text-align:center">${life===Infinity?"意外と回る！ ただし、ところどころ問題も…":life<30?"かなり早めに限界がきます…":life<200?"しばらくは回るけど、どこかで無理が出ます":"長持ちするけど、永遠ではありません"}</p>
+      <p class="sub" style="text-align:center">${life===Infinity?L("意外と回る！ ただし、ところどころ問題も…","It actually works! With a few problems here and there..."):life<30?L("かなり早めに限界がきます…","It hits its limit pretty fast..."):life<200?L("しばらくは回るけど、どこかで無理が出ます","It runs for a while, but something eventually gives"):L("長持ちするけど、永遠ではありません","It lasts a long time, but not forever")}</p>
     </div>
 
-    <h2>📊 社会の各分野</h2>
+    <h2>📊 ${L("社会の各分野","How each area of society does")}</h2>
     <div class="card bars">
       ${SECTORS.map(s=>`<div class="row"><span>${s.name}${s.crit?"":""}</span><div class="track"><div class="fill" style="width:0;background:${color(sc[s.k])}" data-w="${sc[s.k]}"></div></div><span class="val">${sc[s.k]}</span></div>`).join("")}
     </div>
 
     ${causeCard}
-    <h2>📜 わたしだらけの社会・年表</h2>
+    <h2>📜 ${L("わたしだらけの社会・年表","Timeline of a world full of you")}</h2>
     <div class="card"><div class="timeline">
-      ${tl.map(e=>`<div class="ev ${e.g}"><div class="yr">${e.y===1?"1年目":e.y+"年目"}</div><div class="tx">${e.tx}</div></div>`).join("")}
+      ${tl.map(e=>`<div class="ev ${e.g}"><div class="yr">${yrLabel(e.y)}</div><div class="tx">${e.tx}</div></div>`).join("")}
     </div></div>
 
-    <h2>🤝 あなたとは違う、こんなタイプの人がいたら…</h2>
-    <p class="sub">社会の3割がこのタイプだったら、社会は回っていたかも…</p>
+    <h2>🤝 ${L("あなたとは違う、こんなタイプの人がいたら…","If only there were people different from you...")}</h2>
+    <p class="sub">${L("社会の3割がこのタイプだったら、社会は回っていたかも…","If 30% of society were this type, things might have worked out...")}</p>
     ${comps.map(c=>`
       <div class="card comp">
         <div class="ctitle">${c.name}</div>
         <p style="font-size:15px">${c.desc}</p>
-        <div class="change">社会が続く期間：${fmtLife(life)} <span class="arrow">→</span> <b>${fmtLife(c.life)}</b></div>
+        <div class="change">${L("社会が続く期間：","Society lasts: ")}${fmtLife(life)} <span class="arrow">→</span> <b>${fmtLife(c.life)}</b></div>
         <div class="chips">${c.ups.map(u=>`<span class="chip">${u.name} ${u.from}→<b style="color:var(--good)">${u.to}</b></span>`).join("")}</div>
       </div>`).join("")}
 
     <div class="card" style="text-align:center">
-      <p style="margin:0">あなたの「苦手」は、誰かの「得意」。<br>社会はいろんな人がいるから回っている。</p>
+      <p style="margin:0">${L("あなたの「苦手」は、誰かの「得意」。<br>社会はいろんな人がいるから回っている。","What you're bad at is someone else's strength.<br>Society works because all kinds of people are in it.")}</p>
     </div>
 
-    <h2>🤝 友達と混ぜる</h2>
+    <h2>🤝 ${L("友達と混ぜる","Mix with friends")}</h2>
     <div class="card" style="text-align:center">
-      <p style="margin-top:0">あなたのコード</p>
+      <p style="margin-top:0">${L("あなたのコード","Your code")}</p>
       <div class="codebox">${encodeCode(a)}</div>
-      <p class="sub">友達にこのコードを送って、「友達と混ぜる」で入れてもらおう。友達のコードを入れれば、あなたとその友達だけの社会ができます。</p>
-      <button class="btn ghost" id="codeCopy">コードと招待文をコピー</button>
+      <p class="sub">${L("友達にこのコードを送って、「友達と混ぜる」で入れてもらおう。友達のコードを入れれば、あなたとその友達だけの社会ができます。","Send this code to your friends and have them enter it in “Mix with friends.” Add their codes too, and you'll get a society made of just you and your friends.")}</p>
+      <button class="btn ghost" id="codeCopy">${L("コードと招待文をコピー","Copy code & invite message")}</button>
       <div style="height:10px"></div>
-      <button class="btn" id="mixBtn2">友達と混ぜてみる</button>
+      <button class="btn" id="mixBtn2">${L("友達と混ぜてみる","Mix with friends")}</button>
     </div>
 
-    <h2>📸 シェア用画像</h2>
+    <h2>📸 ${L("シェア用画像","Share image")}</h2>
     <div class="card" style="text-align:center">
-      <div id="cardWrap"><p class="sub">画像をつくっています…</p></div>
-      <p class="sub" id="saveHint" style="margin-bottom:0">スマホは画像を長押しで保存できます</p>
+      <div id="cardWrap"><p class="sub">${L("画像をつくっています…","Making your image...")}</p></div>
+      <p class="sub" id="saveHint" style="margin-bottom:0">${L("スマホは画像を長押しで保存できます","On a phone, press and hold the image to save it")}</p>
     </div>
-    <button class="btn" id="shareImgBtn">画像をシェア・保存</button>
+    <button class="btn" id="shareImgBtn">${L("画像をシェア・保存","Share / save image")}</button>
     <div style="height:10px"></div>
-    <button class="btn ghost" id="copyBtn">結果をテキストでコピー</button>
+    <button class="btn ghost" id="copyBtn">${L("結果をテキストでコピー","Copy result as text")}</button>
     <div style="height:10px"></div>
-    <button class="btn ghost" id="zukanBtn2">📖 タイプ図鑑で自分を探す</button>
+    <button class="btn ghost" id="zukanBtn2">📖 ${L("タイプ図鑑で自分を探す","Find yourself in the encyclopedia")}</button>
     <div style="height:10px"></div>
-    <button class="btn ghost" id="retryBtn">もう一度やる</button>
+    <button class="btn ghost" id="retryBtn">${L("もう一度やる","Play again")}</button>
+    <p class="sub" style="font-size:12px;text-align:center;margin-top:18px">${L("※この診断はエンタメです。科学的な根拠はありません。","*This quiz is just for fun. It has no scientific basis.")}</p>
   </div>`;
   $("result").innerHTML=html;
   show("result");
   requestAnimationFrame(()=>setTimeout(()=>document.querySelectorAll(".fill").forEach(f=>f.style.width=f.dataset.w+"%"),50));
 
   const bad=tl.find(e=>e.g==="bad"||e.g==="end");
-  shareText=`【全人類わたし化シミュレーター】\n私は${tn}\n全人類が私だったら、社会は${fmtLife(life)}続く！\n${bad?"起きた事件:"+bad.tx+"\n":""}${comps[0]?"足りなかったのは… "+comps[0].name:""}`;
+  shareText=L(`【全人類わたし化シミュレーター】\n私は${tn}\n全人類が私だったら、社会は${fmtLife(life)}続く！\n${bad?"起きた事件:"+bad.tx+"\n":""}${comps[0]?"足りなかったのは… "+comps[0].name+"\n":""}#全人類わたし化\nhttps://yume-dream-beep.github.io/EveryoneIsMe/`,
+    `[EveryoneIsMe]\nI'm ${tn}\nIf everyone in the world were me, society would last ${fmtLife(life)}!\n${bad?"What happened: "+bad.tx+"\n":""}${comps[0]?"What we were missing: "+comps[0].name+"\n":""}#EveryoneIsMe\nhttps://yume-dream-beep.github.io/EveryoneIsMe/en/`);
   $("copyBtn").onclick=async()=>{
-    try{ await navigator.clipboard.writeText(shareText); toast("コピーしました！"); }
-    catch(e){ toast("コピーできませんでした"); }
+    try{ await navigator.clipboard.writeText(shareText); toast(L("コピーしました！","Copied!")); }
+    catch(e){ toast(L("コピーできませんでした","Couldn't copy")); }
   };
   $("retryBtn").onclick=()=>show("start");
   const myKey=typeKey(a);
@@ -916,8 +996,8 @@ function finish(){
   const myCode=encodeCode(a);
   store.set("myCode",myCode);
   $("codeCopy").onclick=async()=>{
-    const t=`「全人類わたし化シミュレーター」で、私と混ぜて社会を作ってみて！\n私のコード：${myCode}\nhttps://yume-dream-beep.github.io/EveryoneIsMe/\n(診断したあと「友達と混ぜる」でコードを入れてね)`;
-    try{ await navigator.clipboard.writeText(t); toast("コピーしました！"); }catch(e){ toast("コピーできませんでした"); }
+    const t=L(`「全人類わたし化シミュレーター」で、私と混ぜて社会を作ってみて！\n私のコード：${myCode}\nhttps://yume-dream-beep.github.io/EveryoneIsMe/\n(診断したあと「友達と混ぜる」でコードを入れてね)`,`Let's build a society together in EveryoneIsMe!\nMy code: ${myCode}\nhttps://yume-dream-beep.github.io/EveryoneIsMe/en/\n(Take the quiz, then enter my code in “Mix with friends”)`);
+    try{ await navigator.clipboard.writeText(t); toast(L("コピーしました！","Copied!")); }catch(e){ toast(L("コピーできませんでした","Couldn't copy")); }
   };
   $("mixBtn2").onclick=()=>openMix();
 
@@ -926,11 +1006,11 @@ function finish(){
   if(life!==Infinity){
     const worst=SECTORS.filter(x=>x.crit).sort((x,y)=>sc[x.k]-sc[y.k])[0];
     const c=collapseCauses(worst.k,a)[0];
-    if(c) causeLine=`崩壊の原因：${AXES[c.ax].name}が${c.dir==="hi"?"高すぎた":"低すぎた"}`;
+    if(c) causeLine=L(`崩壊の原因：${AXES[c.ax].name}が${c.dir==="hi"?"高すぎた":"低すぎた"}`,`Cause of collapse: ${c.dir==="hi"?"too much":"too little"} ${AXES[c.ax].name}`);
   }
   makeCard({tn,life,tl,causeLine,comp:comps[0]}).then(cv=>{
     const url=cv.toDataURL("image/png");
-    $("cardWrap").innerHTML=`<img src="${url}" alt="シミュレーション結果の画像" style="width:100%;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.08)">`;
+    $("cardWrap").innerHTML=`<img src="${url}" alt="${L("シミュレーション結果の画像","Simulation result image")}" style="width:100%;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.08)">`;
     $("shareImgBtn").onclick=async()=>{
       try{
         const blob=await new Promise(r=>cv.toBlob(r,"image/png"));
@@ -941,13 +1021,13 @@ function finish(){
         }
         const aEl=document.createElement("a"); aEl.href=url; aEl.download="everyone-is-me.png";
         document.body.appendChild(aEl); aEl.click(); aEl.remove();
-        toast("画像を保存しました");
+        toast(L("画像を保存しました","Image saved"));
       }catch(e){
         if(e&&e.name==="AbortError") return;
-        toast("画像を長押しして保存してください");
+        toast(L("画像を長押しして保存してください","Press and hold the image to save it"));
       }
     };
-  }).catch(()=>{ $("cardWrap").innerHTML='<p class="sub">画像をつくれませんでした</p>'; });
+  }).catch(()=>{ $("cardWrap").innerHTML='<p class="sub">'+L("画像をつくれませんでした","Couldn't make the image")+'</p>'; });
 }
 
 // 年表から「笑いどころ」を選ぶ
@@ -966,6 +1046,11 @@ function pickEvents(tl){
 }
 
 function wrapText(ctx,text,maxW){
+  if(LANG==="en"){
+    const out=[]; let ln="";
+    for(const w of text.split(" ")){ const t=ln?ln+" "+w:w; if(ctx.measureText(t).width>maxW&&ln){ out.push(ln); ln=w; } else ln=t; }
+    if(ln) out.push(ln); return out;
+  }
   const lines=[]; let line="";
   for(const ch of text){
     const t=line+ch;
@@ -994,7 +1079,7 @@ async function makeCard({tn,life,tl,causeLine,comp}){
 
   ctx.textAlign="center"; ctx.textBaseline="alphabetic";
   ctx.fillStyle=C.acc; ctx.font=`700 30px ${F}`;
-  ctx.fillText("もし全人類が「わたし」だったら？",W/2,92);
+  ctx.fillText(L("もし全人類が「わたし」だったら？","What if everyone in the world was me?"),W/2,92);
   ctx.fillStyle=C.ink; ctx.font=`900 48px ${F}`;
   let y=160;
   wrapText(ctx,tn,W-140).forEach(l=>{ ctx.fillText(l,W/2,y); y+=60; });
@@ -1002,7 +1087,7 @@ async function makeCard({tn,life,tl,causeLine,comp}){
   // 寿命
   y+=6;
   ctx.fillStyle=C.sub; ctx.font=`700 28px ${F}`;
-  ctx.fillText("社会が続いた期間",W/2,y); y+=104;
+  ctx.fillText(L("社会が続いた期間","Society lasted"),W/2,y); y+=104;
   ctx.fillStyle=life===Infinity?C.good:C.acc; ctx.font=`900 96px ${F}`;
   ctx.fillText(fmtLife(life),W/2,y); y+=20;
   if(causeLine){ y+=40; ctx.fillStyle=C.bad; ctx.font=`700 30px ${F}`; ctx.fillText(causeLine,W/2,y); }
@@ -1017,7 +1102,7 @@ async function makeCard({tn,life,tl,causeLine,comp}){
 
   ctx.textAlign="left";
   ctx.fillStyle=C.ink; ctx.font=`900 34px ${F}`;
-  ctx.fillText("📜 わたしだらけの社会・年表",cx+40,cardTop+62);
+  ctx.fillText(L("📜 わたしだらけの社会・年表","📜 Timeline of a world full of me"),cx+40,cardTop+62);
 
   const evs=pickEvents(tl);
   const lineX=cx+62, textX=cx+100, textW=cw-170;
@@ -1036,7 +1121,7 @@ async function makeCard({tn,life,tl,causeLine,comp}){
     ctx.fillStyle=col; ctx.beginPath(); ctx.arc(lineX,ey-8,13,0,Math.PI*2); ctx.fill();
     ctx.strokeStyle="#fff"; ctx.lineWidth=4; ctx.stroke();
     ctx.fillStyle=C.sub; ctx.font=`700 24px ${F}`;
-    ctx.fillText(`${e.y}年目`,textX,ey);
+    ctx.fillText(yrLabel(e.y),textX,ey);
     ey+=36;
     ctx.fillStyle=C.ink; ctx.font=`${e.g==="end"?700:500} ${fs}px ${F}`;
     for(const l of wrapText(ctx,e.tx,textW)){ ctx.fillText(l,textX,ey); ey+=fs*1.4; }
@@ -1048,14 +1133,16 @@ async function makeCard({tn,life,tl,causeLine,comp}){
   let fy=cardTop+cardH+54;
   if(comp){
     ctx.fillStyle=C.blue; ctx.font=`700 28px ${F}`;
-    ctx.fillText(`足りなかったのは… ${comp.name}`,W/2,fy); fy+=58;
+    ctx.fillText(L(`足りなかったのは… ${comp.name}`,`Missing: ${comp.name}`),W/2,fy); fy+=58;
   }
   ctx.fillStyle=C.sub; ctx.font=`500 24px ${F}`;
-  ctx.fillText("全人類わたし化シミュレーター  yume-dream-beep.github.io/EveryoneIsMe",W/2,fy);
+  ctx.fillText(L("全人類わたし化シミュレーター  yume-dream-beep.github.io/EveryoneIsMe","EveryoneIsMe  yume-dream-beep.github.io/EveryoneIsMe/en"),W/2,fy);
   return cv;
 }
 
 function toast(m){ const t=$("toast"); t.textContent=m; t.classList.add("show"); setTimeout(()=>t.classList.remove("show"),1800); }
+applyLang();
+if(location.hash==="#en"||location.hash==="#ja"){ LANG=location.hash.slice(1); applyLang(); }
 if(location.hash==="#zukan") openZukan(store.get("me",null));
 if(location.hash==="#mix") openMix();
 </script>
